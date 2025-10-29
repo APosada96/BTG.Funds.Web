@@ -1,0 +1,16 @@
+<h2 class="title">Mis Fondos Suscritos</h2>
+    <div *ngIf="funds.length === 0" class="empty">No tienes fondos suscritos.</div>
+    <div class="grid">
+      <mat-card *ngFor="let fund of funds">
+        <mat-card-title>{{ fund.name }}</mat-card-title>
+        <mat-card-content>
+          <p>Categoría: {{ fund.category }}</p>
+          <p>Monto mínimo: {{ fund.minimumAmount | currency }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="warn" (click)="cancel(fund)">
+            Cancelar
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>

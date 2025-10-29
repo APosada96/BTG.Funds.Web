@@ -1,0 +1,33 @@
+<div class="my-funds-container" *ngIf="!loading && !error">
+  <h2>Mis Fondos Suscritos</h2>
+
+  <div *ngIf="myFunds.length === 0" class="empty-state">
+    <p>No tienes fondos suscritos actualmente.</p>
+  </div>
+
+  <div class="funds-grid" *ngIf="myFunds.length > 0">
+    <mat-card class="fund-card" *ngFor="let fund of myFunds">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>account_balance</mat-icon>
+        <mat-card-title>{{ fund.name }}</mat-card-title>
+        <mat-card-subtitle>{{ fund.category }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p><strong>Monto mínimo:</strong> {{ fund.minimumAmount | currency }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="warn" (click)="cancelSubscription(fund)">
+          Cancelar suscripción
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
+
+<mat-spinner *ngIf="loading"></mat-spinner>
+
+<div *ngIf="error" class="error-message">
+  {{ error }}
+</div>
