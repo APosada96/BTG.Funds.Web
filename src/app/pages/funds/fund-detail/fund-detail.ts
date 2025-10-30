@@ -89,7 +89,7 @@ export class FundDetail implements OnInit {
 
         alert(msg);
 
-        // 🔄 Recargar usuario y fondos suscritos
+        // Recargar usuario y fondos suscritos
         this.userService.refresh();
         this.loadSubscribedFunds();
       },

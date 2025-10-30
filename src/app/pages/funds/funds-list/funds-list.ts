@@ -81,21 +81,38 @@ export class FundsList {
   };
 
   this.fundService.subscribeToFund(fund.id, pref)
-    .pipe(finalize(() => this.isLoading = false)) // ✅ siempre apaga el loader
+    .pipe(finalize(() => this.isLoading = false))
     .subscribe({
       next: (response) => {
-        // ✅ Detectamos si el backend devolvió string o JSON
         const msg = typeof response === 'string'
           ? response
-          : response.message || 'Suscripción exitosa.';
+          : response.message || `Suscripción exitosa al fondo ${fund.name}`;
 
         this.showMessage(msg);
         this.userService.refresh();
         this.reload();
       },
       error: (err) => {
-        console.error('❌ Error al suscribirse al fondo:', err);
-        this.showMessage(err.error?.message || 'Error al suscribirse al fondo.');
+        const rawError = err?.error;
+        let errorMsg = '';
+        if (typeof rawError === 'string') {
+          if (rawError.includes('No tiene saldo disponible')) {
+            errorMsg = `No tiene saldo disponible para vincularse al fondo ${fund.name}.`;
+          } else {
+            errorMsg = rawError;
+          }
+        } else if (rawError?.message) {
+          if (rawError.message.includes('No tiene saldo disponible')) {
+            errorMsg = `No tiene saldo disponible para vincularse al fondo ${fund.name}.`;
+          } else {
+            errorMsg = rawError.message;
+          }
+        } else {
+          errorMsg = `Error al suscribirse al fondo ${fund.name}.`;
+        }
+
+        this.showMessage(errorMsg);
+        this.isLoading = false;
       }
     });
 }
